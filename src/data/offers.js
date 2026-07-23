@@ -1,7 +1,7 @@
 export const offers = [
   {
     name: 'Essentiel',
-    price: '29€',
+    price: '29,99€',
     cadence: '/mois',
     shortDetails: [
       'Carte de fidélité Wallet personnalisée',
@@ -12,12 +12,13 @@ export const offers = [
       'Paramétrage d’une carte de fidélité pour votre commerce',
       'Intégration Apple Wallet et Google Wallet',
       'Suivi des points et déclenchement des récompenses',
-      'Aide au démarrage par e-mail',
+      'Base de contacts clients pour vos campagnes marketing',
+      'Une notification push par semaine pour vos clients',
     ],
   },
   {
-    name: 'Boost (Offre Pro)',
-    price: '49€',
+    name: 'Boost',
+    price: '49,99€',
     cadence: '/mois',
     shortDetails: [
       'Toutes les options Essentiel',
@@ -25,10 +26,13 @@ export const offers = [
       'Campagnes promotionnelles avancées',
     ],
     fullDetails: [
-      'Toutes les fonctionnalités de l’offre Essentiel',
+      'Paramétrage d’une carte de fidélité pour votre commerce',
+      'Intégration Apple Wallet et Google Wallet',
+      'Suivi des points et déclenchement des récompenses',
+      'Base de contacts clients pour vos campagnes marketing',
+      'Notifications push illimitées pour vos clients',
       'Notifications géolocalisées pour relancer les clients proches',
-      'Segmentation de campagnes selon vos objectifs',
-      'Accompagnement prioritaire pour l’optimisation des conversions',
+      'Accompagnement prioritaire par téléphone et en présentiel',
     ],
   },
 ]

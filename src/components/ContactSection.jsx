@@ -8,7 +8,7 @@ function ContactSection() {
           <h2 className="section__title">Contact & Devis</h2>
           <p className="section__subtitle">
             Décrivez votre commerce et nous revenons rapidement avec une
-            proposition adaptée.
+            proposition adaptée. <br /><br />Ou directement par email à <a href="mailto:contact@notifid.fr">contact@notifid.fr</a>
           </p>
         </div>
         <form className="card contact-form">
@@ -23,6 +23,15 @@ function ContactSection() {
 
           <label htmlFor="telephone">Téléphone</label>
           <input id="telephone" name="telephone" type="tel" required />
+
+          <label htmlFor="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            placeholder="Parlez-nous de votre commerce et de vos besoins."
+            required
+          />
 
           <button type="submit" className="button-primary">
             Envoyer ma demande

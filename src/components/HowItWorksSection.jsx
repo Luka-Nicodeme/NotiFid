@@ -14,7 +14,7 @@ const steps = [
   {
     title: 'Activez les rappels GPS',
     description:
-      'Relancez au bon moment les clients proches de votre boutique avec des notifications ciblées (disponible avec l’offre Pro / Boost).',
+      'Relancez au bon moment les clients proches de votre boutique avec des notifications ciblées (disponible avec l’offre Boost).',
   },
 ]
 

@@ -17,11 +17,18 @@ function PricingSection({ detailed = false }) {
                 {offer.price}
                 <span>{offer.cadence}</span>
               </p>
-              <ul>
+              <div className="pricing-table" role="table" aria-label={`Détails offre ${offer.name}`}>
                 {(detailed ? offer.fullDetails : offer.shortDetails).map((item) => (
-                  <li key={item}>{item}</li>
+                  <div className="pricing-table__row" role="row" key={item}>
+                    <span className="pricing-table__status" aria-hidden="true">
+                      ✓
+                    </span>
+                    <span className="pricing-table__label" role="cell">
+                      {item}
+                    </span>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </article>
           ))}
         </div>
