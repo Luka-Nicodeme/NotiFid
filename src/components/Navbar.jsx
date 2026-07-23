@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import './Navbar.css'
-import logo from '../img/NotiFid_logo.png'
+import logo from '../img/notifid_logo.png'
 
 function Navbar() {
   return (
