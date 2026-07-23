@@ -1,9 +1,41 @@
 .app {
   min-height: 100vh;
   background-color: var(--color-bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.app::before,
+.app::after {
+  content: '';
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app::before {
+  width: 320px;
+  height: 320px;
+  background: rgba(16, 185, 129, 0.23);
+  top: 7%;
+  left: -120px;
+  animation: softFloatLeft 12s ease-in-out infinite;
+}
+
+.app::after {
+  width: 320px;
+  height: 320px;
+  background: rgba(29, 78, 216, 0.19);
+  right: -100px;
+  top: 45%;
+  animation: softFloatRight 14s ease-in-out infinite;
 }
 
 main {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 3rem;
@@ -17,6 +49,7 @@ main {
 .section__container {
   max-width: 1100px;
   margin: 0 auto;
+  animation: sectionReveal 0.6s ease both;
 }
 
 .section__title {
@@ -31,10 +64,17 @@ main {
 }
 
 .card {
-  background-color: var(--color-bg-secondary);
-  border: 1px solid var(--color-border);
+  background: linear-gradient(145deg, rgba(17, 28, 53, 0.95), rgba(31, 42, 68, 0.75));
+  border: 1px solid rgba(52, 211, 153, 0.18);
   border-radius: 1rem;
   padding: 1.25rem;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(7, 18, 41, 0.52);
+  border-color: rgba(52, 211, 153, 0.35);
 }
 
 .page-content {
@@ -69,13 +109,14 @@ main {
   text-decoration: none;
   color: var(--color-text-primary);
   background: linear-gradient(120deg, #10b981, #059669);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
   cursor: pointer;
 }
 
 .button-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.36);
+  filter: saturate(1.15);
 }
 
 .button-primary:focus-visible {
@@ -83,8 +124,55 @@ main {
   outline-offset: 2px;
 }
 
+@keyframes softFloatLeft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(20px);
+  }
+}
+
+@keyframes softFloatRight {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  @keyframes sectionReveal {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  50% {
+    transform: translateY(-18px);
+  }
+}
+
 @media (min-width: 768px) {
   .section {
     padding: 0 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app::before,
+  .app::after,
+  .hero-section__badge,
+  .hero-panel__orb {
+    animation: none;
+  }
+
+  .card,
+  .button-primary,
+  .pricing-table__row,
+  .navbar__login-link {
+    transition: none;
   }
 }

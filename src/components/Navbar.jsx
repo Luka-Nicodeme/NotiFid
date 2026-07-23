@@ -10,21 +10,21 @@ function Navbar() {
           <NavLink to="/" className="navbar__brand" aria-label="Accueil NotiFid">
             <img src={logo} alt="Logo NotiFid" className="navbar__logo" />
           </NavLink>
-          <a
-            href="https://app.notifid.fr"
-            className="navbar__login-link"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Connexion Commerçant
-          </a>
+          <nav className="navbar__sections" aria-label="Sections principales">
+            <NavLink to="/">Accueil</NavLink>
+            <NavLink to="/solutions">Solutions</NavLink>
+            <NavLink to="/tarifs">Tarifs</NavLink>
+            <NavLink to="/contact">Contact</NavLink>
+          </nav>
         </div>
-        <nav className="navbar__sections" aria-label="Sections principales">
-          <NavLink to="/">Accueil</NavLink>
-          <NavLink to="/solutions">Solutions</NavLink>
-          <NavLink to="/tarifs">Tarifs</NavLink>
-          <NavLink to="/contact">Contact</NavLink>
-        </nav>
+        <a
+          href="https://app.notifid.fr"
+          className="navbar__login-link"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Connexion Commerçant
+        </a>
       </div>
     </header>
   )

@@ -1,8 +1,13 @@
 .hero-section {
-  padding-top: 2.4rem;
+  padding-top: 2.8rem;
 }
 
 .hero-section__container {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.hero-section__content {
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -11,17 +16,19 @@
 .hero-section__badge {
   align-self: flex-start;
   border: 1px solid rgba(16, 185, 129, 0.5);
-  background-color: rgba(16, 185, 129, 0.12);
+  background: linear-gradient(120deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.06));
   color: #6ee7b7;
   border-radius: 999px;
   padding: 0.35rem 0.8rem;
   font-size: 0.85rem;
   font-weight: 600;
+  animation: badgePulse 3s ease-in-out infinite;
 }
 
 .hero-section__title {
   font-size: clamp(1.9rem, 5vw, 3.2rem);
   line-height: 1.15;
+  text-wrap: balance;
 }
 
 .hero-section__description {
@@ -29,4 +36,70 @@
   margin: 0;
   color: var(--color-text-secondary);
   font-size: 1.05rem;
+}
+
+.hero-panel {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 0.9rem;
+  min-height: 220px;
+}
+
+.hero-panel__tag {
+  margin: 0;
+  color: #6ee7b7;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.hero-panel__metric span {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.hero-panel__metric p {
+  margin: 0.2rem 0 0;
+  color: var(--color-text-secondary);
+}
+
+.hero-panel__orb {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 999px;
+  right: -45px;
+  bottom: -65px;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.45), rgba(5, 150, 105, 0.05));
+  animation: orbFloat 6s ease-in-out infinite;
+}
+
+@media (min-width: 980px) {
+  .hero-section__container {
+    grid-template-columns: 1.1fr minmax(0, 0.9fr);
+    align-items: center;
+    gap: 1.8rem;
+  }
+}
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes badgePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
 }
