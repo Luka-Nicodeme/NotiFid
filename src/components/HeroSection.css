@@ -1,0 +1,32 @@
+.hero-section {
+  padding-top: 2.4rem;
+}
+
+.hero-section__container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hero-section__badge {
+  align-self: flex-start;
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hero-section__title {
+  font-size: clamp(1.9rem, 5vw, 3.2rem);
+  line-height: 1.15;
+}
+
+.hero-section__description {
+  max-width: 720px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 1.05rem;
+}
