@@ -23,7 +23,7 @@ export const offers = [
     shortDetails: [
       'Toutes les options Essentiel',
       'Notifications GPS géolocalisées',
-      'Campagnes promotionnelles avancées',
+      'Notifications push illimitées',
     ],
     fullDetails: [
       'Paramétrage d’une carte de fidélité pour votre commerce',
