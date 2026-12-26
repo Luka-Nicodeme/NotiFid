@@ -22,3 +22,27 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Apple Wallet
+*.p12
+*.p8
+*.pem
+*.key
+*.cer
+*.csr
+*.certSigningRequest
+*.pkpass
+*.pkpasses
+
+# Google Wallet
+service-account*.json
+google-credentials*.json
+
+# Local secrets
+secrets/
+certificates/
